@@ -51,7 +51,7 @@
         </Border>
 
         <!-- ================= LAUNCHER (overlay) ================= -->
-        <Grid Name="LauncherPanel" Grid.RowSpan="3" Background="{StaticResource BrandEerieBlackBrush}">
+        <Grid Name="LauncherPanel" Grid.RowSpan="3" Background="{StaticResource EerieBlackBrush}">
             <Image Source="/Assets/Images/hero.png" Stretch="UniformToFill" />
             <Rectangle>
                 <Rectangle.Fill>
@@ -64,43 +64,43 @@
 
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <TextBlock Text="Meetings" FontSize="32" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
-                <TextBlock Text="Agendas, protocols and actions" FontSize="14" Foreground="{StaticResource BrandAltoBrush}"
+                <TextBlock Text="Agendas, protocols and actions" FontSize="14" Foreground="{StaticResource AltoBrush}"
                            HorizontalAlignment="Center" Margin="0,4,0,40" />
-                <!-- Tiles: Tag = page name. Accent strip uses a brand color. -->
+                <!-- Tiles: Tag = page name. Accent strip uses a palette color. -->
                 <UniformGrid Columns="2">
                     <Button Classes="tile" Tag="Topics" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandCornflowerBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource CornflowerBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Topics" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Search, add and follow up topics" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Search, add and follow up topics" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <Button Classes="tile" Tag="Protocol" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandTerracottaBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource TerracottaBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Protocol" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Every topic with its actions" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Every topic with its actions" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <Button Classes="tile" Tag="Agenda" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandYellowOrangeBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource YellowOrangeBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Agenda" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Topic titles and who attends" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Topic titles and who attends" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <Button Classes="tile" Tag="Settings" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandViolaBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource ViolaBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Settings" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Projects, lists, severity levels, theme" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Projects, lists, severity levels, theme" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>

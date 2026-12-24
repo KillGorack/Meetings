@@ -478,7 +478,7 @@
     </Style>
     <Style Selector="Button.tile:pointerover /template/ Border#Bd, Button.tile:pressed /template/ Border#Bd">
         <Setter Property="Background" Value="{StaticResource GlassFillHoverBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrandCeruleanFrostBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource CeruleanFrostBrush}" />
     </Style>
 
     <!-- ===================== TEXT INPUTS ===================== -->
