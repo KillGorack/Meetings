@@ -1,0 +1,114 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Meetings.MainWindow"
+        Title="Meetings" Icon="/Assets/icon.png"
+        Width="1280" Height="800" MinWidth="1024" MinHeight="680"
+        WindowStartupLocation="CenterScreen">
+
+    <!--
+        +====================================================================+
+        | Meetings                                       |  Home Settings Theme |  Header
+        +===============+====================================================+
+        | Topics        |  page content (UserControl from Pages/)            |
+        | Protocol      |                                                    |
+        | Agenda        |                                                    |
+        | Settings      |                                                    |
+        +===============+====================================================+
+        | * status                                                   clock   |  Status bar
+        +====================================================================+
+        Launcher = full-window overlay shown on start (not with the page or open options).
+    -->
+    <Grid RowDefinitions="64,*,28">
+
+        <!-- ================= HEADER ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <TextBlock Grid.Column="0" Text="Meetings" FontSize="18" FontWeight="Bold"
+                           Foreground="{DynamicResource TextInverseBrush}" VerticalAlignment="Center" Margin="24,0,32,0" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,24,0">
+                    <Button Classes="icon header" Tag="house" ToolTip.Tip="Home" Click="Home_Click" Margin="4,0" />
+                    <Button Classes="icon header" Tag="settings" ToolTip.Tip="Settings (Ctrl+,)" Click="Settings_Click" Margin="4,0" />
+                    <Button Classes="icon header" Tag="sun-moon" ToolTip.Tip="Light / dark" Click="Theme_Click" Margin="4,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ================= BODY ================= -->
+        <Grid Grid.Row="1" ColumnDefinitions="260,*">
+            <Border Background="{DynamicResource BaseBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
+                <StackPanel Name="SideNav" />
+            </Border>
+            <ContentControl Name="PageHost" Grid.Column="1" Margin="32,32,32,16" />
+        </Grid>
+
+        <!-- ================= STATUS BAR ================= -->
+        <Border Grid.Row="2" Background="{DynamicResource BaseBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="16,0" VerticalAlignment="Center">
+                <Ellipse Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" Margin="0,0,8,0" />
+                <TextBlock Name="ClockText" DockPanel.Dock="Right" Classes="meta" />
+                <TextBlock Name="StatusText" Text="Ready" Classes="meta" />
+            </DockPanel>
+        </Border>
+
+        <!-- ================= LAUNCHER (overlay) ================= -->
+        <Grid Name="LauncherPanel" Grid.RowSpan="3" Background="{StaticResource BrandEerieBlackBrush}">
+            <Image Source="/Assets/Images/hero.png" Stretch="UniformToFill" />
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#40171717" Offset="0" />
+                        <GradientStop Color="#B3171717" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Meetings" FontSize="32" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                <TextBlock Text="Agendas, protocols and actions" FontSize="14" Foreground="{StaticResource BrandAltoBrush}"
+                           HorizontalAlignment="Center" Margin="0,4,0,40" />
+                <!-- Tiles: Tag = page name. Accent strip uses a brand color. -->
+                <UniformGrid Columns="2">
+                    <Button Classes="tile" Tag="Topics" Click="Tile_Click">
+                        <Grid ColumnDefinitions="4,*">
+                            <Rectangle Fill="{StaticResource BrandCornflowerBrush}" RadiusX="2" RadiusY="2" />
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Topics" FontSize="18" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Search, add and follow up topics" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Classes="tile" Tag="Protocol" Click="Tile_Click">
+                        <Grid ColumnDefinitions="4,*">
+                            <Rectangle Fill="{StaticResource BrandTerracottaBrush}" RadiusX="2" RadiusY="2" />
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Protocol" FontSize="18" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Every topic with its actions" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Classes="tile" Tag="Agenda" Click="Tile_Click">
+                        <Grid ColumnDefinitions="4,*">
+                            <Rectangle Fill="{StaticResource BrandYellowOrangeBrush}" RadiusX="2" RadiusY="2" />
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Agenda" FontSize="18" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Topic titles and who attends" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button Classes="tile" Tag="Settings" Click="Tile_Click">
+                        <Grid ColumnDefinitions="4,*">
+                            <Rectangle Fill="{StaticResource BrandViolaBrush}" RadiusX="2" RadiusY="2" />
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Settings" FontSize="18" FontWeight="Bold" Foreground="White" />
+                                <TextBlock Text="Projects, lists, severity levels, theme" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                </UniformGrid>
+            </StackPanel>
+
+            <Button Classes="icon header" Tag="x" ToolTip.Tip="Exit" Click="Exit_Click"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,24" Width="40" Height="40" />
+        </Grid>
+    </Grid>
+</Window>

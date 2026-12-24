@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Meetings.Views.ConfirmDialog"
+        Background="{DynamicResource BaseBrush}"
+        Title="Confirm" Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False">
+    <StackPanel Margin="32">
+        <TextBlock Name="TitleText" Classes="h3" Text="Title" />
+        <TextBlock Name="MessageText" Classes="weak" Margin="0,8,0,32" Text="Message" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="CancelButton" Classes="secondary" Content="Cancel" Margin="0,0,16,0" />
+            <Button Name="ConfirmButton" Content="Confirm" />
+        </StackPanel>
+    </StackPanel>
+</Window>

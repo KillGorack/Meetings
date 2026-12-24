@@ -1,0 +1,24 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Meetings' own additions on top of CorporateDystopia.axaml (which stays as the template ships it). -->
+
+    <!-- Closed topics and verified actions: muted rows -->
+    <Style Selector="DataGridRow.closed DataGridCell">
+        <Setter Property="Foreground" Value="{DynamicResource TextWeakerBrush}" />
+    </Style>
+
+    <!-- An overdue date -->
+    <Style Selector="TextBlock.late"><Setter Property="Foreground" Value="{DynamicResource DangerBrush}" /></Style>
+
+    <!-- A picture thumbnail is its own button face -->
+    <Style Selector="Button.picture">
+        <Setter Property="Height" Value="NaN" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.picture:pointerover"><Setter Property="Opacity" Value="0.85" /></Style>
+</Styles>
